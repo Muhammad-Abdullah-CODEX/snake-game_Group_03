@@ -1,34 +1,30 @@
-const int MIN_G_WIDTH = 30;
-const int MIN_G_HEIGHT = 15;
-const int MAX_G_HEIGHT = 60;
-const int MAX_G_WIDTH = 30;
+#ifndef GRID_H
+#define GRID_H
 
+const int MIN_GRID_WIDTH  = 30;
+const int MIN_GRID_HEIGHT = 15;
+const int MAX_GRID_WIDTH  = 60;
+const int MAX_GRID_HEIGHT = 30;
 
-struct Grid{
-    int width;
-    int height;
-    char CELL[MAX_G_HEIGHT][MAX_G_WIDTH];
-};
-
-struct Point{
+struct Point {
     int x;
     int y;
 };
 
-void CheckEquality(int a, int b);
+struct Grid {
+    int width;
+    int height;
+    char cells[MAX_GRID_HEIGHT][MAX_GRID_WIDTH];
+};
 
-void FillSpace(Grid &grid);
+bool pointsEqual(Point a, Point b);
+void initGrid(Grid& grid, int width, int height);
+void clearGrid(Grid& grid);
+bool isInsideGrid(const Grid& grid, int x, int y);
+void setGridCell(Grid& grid, int x, int y, char symbol);
+char getGridCell(const Grid& grid, int x, int y);
+void hideCursor();
+void clearScreen();
+void renderGrid(const Grid& grid, int score);
 
-void InitializeDimensions(int MAX_Height,int MAX_Width);
-
-void WithinArea(int MAX_Height,int MAX_Width,int x ,int y);
-
-void SetGridCell(Grid &grid, int x, int y, char symbol);
-
-void GetGridCell(const Grid& grid,int x,int y);
-
-void HideCursor();
-
-void ClearScreen();
-
-void RenderGrid(const Grid& grid,int score);
+#endif // GRID_H

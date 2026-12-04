@@ -1,3 +1,7 @@
 {
-    "C_Cpp.errorSquiggles": "disabled"
+    "code-runner.runInTerminal": true,
+    "code-runner.saveFileBeforeRun": true,
+    "code-runner.executorMap": {
+        "cpp": "cd $dir ; if ($?) { g++ *.cpp -o SnakeGame.exe } ; if ($?) { .\\SnakeGame.exe }"
+    }
 }

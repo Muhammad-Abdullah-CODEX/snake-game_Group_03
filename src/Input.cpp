@@ -9,8 +9,7 @@ int pollInput() {
 
     int ch = _getch();
 
-    // Extended keys (arrows, function keys) send 2 bytes starting with 0 or 224.
-    // Consume the second byte so it does not affect the next read.
+    
     if (ch == 0 || ch == 224) {
         _getch();
         return ACTION_NONE;

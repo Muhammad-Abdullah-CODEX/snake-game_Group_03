@@ -1,61 +1,59 @@
 #include "Grid.h"
 
-#include<iostream>
-#include<windows.h>
+#include <iostream>
+#include <windows.h>
+
 using namespace std;
 
-bool CheckEquality(Point a,Point b){
-    return a.x==b.x && a.y==b.y;
+bool pointsEqual(Point a, Point b) {
+    return a.x == b.x && a.y == b.y;
 }
 
-void WithinArea(int MAX_Height,int MAX_Width,int x ,int y){
-    if (width < MIN_G_WIDTH){
-        width = MIN_G_WIDTH;
+void initGrid(Grid& grid, int width, int height) {
+    if (width < MIN_GRID_WIDTH) {
+        width = MIN_GRID_WIDTH;
+    } else if (width > MAX_GRID_WIDTH) {
+        width = MAX_GRID_WIDTH;
     }
-    else if(width > MAX_G_WIDTH){
-        width = MAX_G_WIDTH;
+
+    if (height < MIN_GRID_HEIGHT) {
+        height = MIN_GRID_HEIGHT;
+    } else if (height > MAX_GRID_HEIGHT) {
+        height = MAX_GRID_HEIGHT;
     }
-    else if (height < MIN_G_HEIGHT)
-    {
-        height = MIN_G_HEIGHT;
-    }
-    else if(height > MAX_G_HEIGHT)
-    {
-        height = MAX_G_HEIGHT;
-    }
+
     grid.width = width;
     grid.height = height;
-    ClearScreen();
-    HideCursor();
-    
+    clearGrid(grid);
+    hideCursor();
 }
 
-void ClearGrid(Grid &grid){
-    for(int i=0;i<=grid.height;++i){
-        for(int j=0;j<=grid.width;++j){
-            grid.CELL[i][j] = ' ';
+void clearGrid(Grid& grid) {
+    for (int y = 0; y < grid.height; ++y) {
+        for (int x = 0; x < grid.width; ++x) {
+            grid.cells[y][x] = ' ';
         }
     }
 }
 
-bool is_inside_grid(Grid &grid, int x, int y){
-    return x>=0 && x<=width && y>=0 && y<=height;
+bool isInsideGrid(const Grid& grid, int x, int y) {
+    return x >= 0 && x < grid.width && y >= 0 && y < grid.height;
 }
 
-void SetGridCell(Grid &grid, int x, int y, char symbol){
-    if (is_inside_grid(Grid,x,y)){
-        grid.CELL[y][x] = symbol;
+void setGridCell(Grid& grid, int x, int y, char symbol) {
+    if (isInsideGrid(grid, x, y)) {
+        grid.cells[y][x] = symbol;
     }
 }
 
-char GetGridCell(const Grid& grid,int x,int y){
-    if(!is_inside_grid){
+char getGridCell(const Grid& grid, int x, int y) {
+    if (!isInsideGrid(grid, x, y)) {
         return ' ';
     }
-    return grid.CELL[y][x];
+    return grid.cells[y][x];
 }
 
-void HideCursor(){
+void hideCursor() {
     HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
     CONSOLE_CURSOR_INFO cursorInfo;
     GetConsoleCursorInfo(hOut, &cursorInfo);
@@ -63,15 +61,15 @@ void HideCursor(){
     SetConsoleCursorInfo(hOut, &cursorInfo);
 }
 
-void ClearScreen(){
+void clearScreen() {
     system("cls");
-    HideCursor();
+    hideCursor();
 }
 
-void RenderGrid(const Grid& grid,int score){
+void renderGrid(const Grid& grid, int score) {
     HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
-    COORD TopLeft = {0,0};
-    SetConsoleCursorPosition(hOut,TopLeft);
+    COORD topLeft = {0, 0};
+    SetConsoleCursorPosition(hOut, topLeft);
 
     for (int x = 0; x < grid.width + 2; ++x) {
         cout << '#';
@@ -95,4 +93,3 @@ void RenderGrid(const Grid& grid,int score){
     cout << "Controls: W A S D | Q: Quit\n";
     cout.flush();
 }
-
