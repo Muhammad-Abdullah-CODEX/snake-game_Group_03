@@ -2,11 +2,7 @@
 #define SNAKE_H
 
 #include <vector>
-
-struct Point {
-    int x;
-    int y;
-};
+#include "Point.h"
 
 enum Direction {
     UP,

@@ -5,7 +5,7 @@ using namespace std;
 bool checkWallCollision(const Snake &s, int w, int h) {
     Point head = getSnakeHead(s);
 
-    if (head.x <= 0 || head.x >= w - 1 || head.y <= 0 || head.y >= h - 1) {
+    if (head.x < 0 || head.x >= w || head.y < 0 || head.y >= h) {
         return true;
     }
     return false;

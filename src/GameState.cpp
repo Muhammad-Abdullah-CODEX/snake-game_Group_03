@@ -1,11 +1,17 @@
 #include "GameState.h"
+#include "Snake.h"
+#include "Food.h"
+#include "Collision.h"
 
+#include <cstdlib>
+#include <ctime>
 #include <iostream>
 #include <windows.h>
 
 using namespace std;
 
 void initGameState(GameState& game, int width, int height, int tickMs) {
+    srand(static_cast<unsigned int>(time(nullptr)));
     initGrid(game.grid, width, height);
     game.currentState = STATE_MENU;
     game.score = 0;
@@ -49,14 +55,29 @@ void handleMenu(GameState& game) {
     }
 }
 
+static void drawFrame(Grid& grid, const Snake& snake, const Food& food, int score) {
+    clearGrid(grid);
+    setGridCell(grid, food.pos.x, food.pos.y, '*');
+    for (int i = static_cast<int>(snake.body.size()) - 1; i >= 1; --i) {
+        setGridCell(grid, snake.body[i].x, snake.body[i].y, 'o');
+    }
+    if (!snake.body.empty()) {
+        setGridCell(grid, snake.body[0].x, snake.body[0].y, 'O');
+    }
+    renderGrid(grid, score);
+}
+
 void handlePlaying(GameState& game) {
     clearScreen();
 
-    // TODO: Replace this temporary placeholder with your partner's Snake, Food, and Collision functions.
-    Point playerPos;
-    playerPos.x = game.grid.width / 2;
-    playerPos.y = game.grid.height / 2;
-    int dir = DIR_RIGHT;
+    Snake snake;
+    initSnake(snake, game.grid.width / 2, game.grid.height / 2);
+
+    Food food;
+    spawnFood(food, game.grid.width, game.grid.height, snake);
+
+    drawFrame(game.grid, snake, food, game.score);
+    Sleep(game.tickMs);
 
     while (game.currentState == STATE_PLAYING) {
         int action = pollInput();
@@ -65,28 +86,36 @@ void handlePlaying(GameState& game) {
             break;
         }
 
-        int nextDir = actionToDirection(action);
-        if (nextDir != DIR_NONE) {
-            dir = nextDir;
+        switch (action) {
+            case ACTION_UP:    setDirection(snake, UP);    break;
+            case ACTION_DOWN:  setDirection(snake, DOWN);  break;
+            case ACTION_LEFT:  setDirection(snake, LEFT);  break;
+            case ACTION_RIGHT: setDirection(snake, RIGHT); break;
+            default: break;
         }
 
-        switch (dir) {
-            case DIR_UP:    --playerPos.y; break;
-            case DIR_DOWN:  ++playerPos.y; break;
-            case DIR_LEFT:  --playerPos.x; break;
-            case DIR_RIGHT: ++playerPos.x; break;
-            case DIR_NONE:  break;
+        Point nextHead = getSnakeHead(snake);
+        switch (snake.dir) {
+            case UP:    --nextHead.y; break;
+            case DOWN:  ++nextHead.y; break;
+            case LEFT:  --nextHead.x; break;
+            case RIGHT: ++nextHead.x; break;
         }
 
-        if (!isInsideGrid(game.grid, playerPos.x, playerPos.y)) {
+        bool ateFood = (nextHead.x == food.pos.x && nextHead.y == food.pos.y);
+        moveSnake(snake, ateFood);
+
+        if (checkWallCollision(snake, game.grid.width, game.grid.height) || checkSelfCollision(snake)) {
             game.currentState = STATE_GAME_OVER;
             break;
         }
 
-        clearGrid(game.grid);
-        setGridCell(game.grid, playerPos.x, playerPos.y, 'O');
-        renderGrid(game.grid, game.score);
+        if (ateFood) {
+            addScore(game, 10);
+            spawnFood(food, game.grid.width, game.grid.height, snake);
+        }
 
+        drawFrame(game.grid, snake, food, game.score);
         Sleep(game.tickMs);
     }
 }

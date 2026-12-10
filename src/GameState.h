@@ -26,4 +26,4 @@ void resetScore(GameState& game);
 void drawMenu();
 void drawGameOver(int score);
 
-#endif // GAMESTATE_H
+#endif
