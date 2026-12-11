@@ -15,7 +15,7 @@ bool checkSelfCollision(const Snake &s) {
     Point head = getSnakeHead(s);
 
     // start from 1 so we skip the head itself
-    for (int i = 1; i < (int)s.body.size(); i++) {
+    for (int i = 1; i < s.length; i++) {
         if (head.x == s.body[i].x && head.y == s.body[i].y) {
             return true;
         }

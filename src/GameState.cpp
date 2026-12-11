@@ -58,10 +58,10 @@ void handleMenu(GameState& game) {
 static void drawFrame(Grid& grid, const Snake& snake, const Food& food, int score) {
     clearGrid(grid);
     setGridCell(grid, food.pos.x, food.pos.y, '*');
-    for (int i = static_cast<int>(snake.body.size()) - 1; i >= 1; --i) {
+    for (int i = snake.length - 1; i >= 1; --i) {
         setGridCell(grid, snake.body[i].x, snake.body[i].y, 'o');
     }
-    if (!snake.body.empty()) {
+    if (snake.length > 0) {
         setGridCell(grid, snake.body[0].x, snake.body[0].y, 'O');
     }
     renderGrid(grid, score);
@@ -87,19 +87,19 @@ void handlePlaying(GameState& game) {
         }
 
         switch (action) {
-            case ACTION_UP:    setDirection(snake, UP);    break;
-            case ACTION_DOWN:  setDirection(snake, DOWN);  break;
-            case ACTION_LEFT:  setDirection(snake, LEFT);  break;
-            case ACTION_RIGHT: setDirection(snake, RIGHT); break;
+            case ACTION_UP:    setDirection(snake, DIR_UP);    break;
+            case ACTION_DOWN:  setDirection(snake, DIR_DOWN);  break;
+            case ACTION_LEFT:  setDirection(snake, DIR_LEFT);  break;
+            case ACTION_RIGHT: setDirection(snake, DIR_RIGHT); break;
             default: break;
         }
 
         Point nextHead = getSnakeHead(snake);
         switch (snake.dir) {
-            case UP:    --nextHead.y; break;
-            case DOWN:  ++nextHead.y; break;
-            case LEFT:  --nextHead.x; break;
-            case RIGHT: ++nextHead.x; break;
+            case DIR_UP:    --nextHead.y; break;
+            case DIR_DOWN:  ++nextHead.y; break;
+            case DIR_LEFT:  --nextHead.x; break;
+            case DIR_RIGHT: ++nextHead.x; break;
         }
 
         bool ateFood = (nextHead.x == food.pos.x && nextHead.y == food.pos.y);

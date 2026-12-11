@@ -1,23 +1,20 @@
 #ifndef SNAKE_H
 #define SNAKE_H
 
-#include <vector>
 #include "Point.h"
+#include "Grid.h"
+#include "Input.h"
 
-enum Direction {
-    UP,
-    DOWN,
-    LEFT,
-    RIGHT
-};
+const int MAX_SNAKE_LENGTH = MAX_GRID_WIDTH * MAX_GRID_HEIGHT;
 
 struct Snake {
-    std::vector<Point> body;
-    Direction dir;
+    Point body[MAX_SNAKE_LENGTH];
+    int length;
+    int dir;
 };
 
 void initSnake(Snake &s, int startX, int startY);
-void setDirection(Snake &s, Direction newDir);
+void setDirection(Snake &s, int newDir);
 void moveSnake(Snake &s, bool grow);
 Point getSnakeHead(const Snake &s);
 
