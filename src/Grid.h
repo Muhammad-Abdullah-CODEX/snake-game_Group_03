@@ -1,17 +1,14 @@
-#ifndef GRID_H
 #define GRID_H
 
 #include "Point.h"
 
-const int MIN_GRID_WIDTH  = 30;
-const int MIN_GRID_HEIGHT = 15;
-const int MAX_GRID_WIDTH  = 60;
-const int MAX_GRID_HEIGHT = 30;
+const int GRID_WIDTH  = 60;
+const int GRID_HEIGHT = 30;
 
 struct Grid {
     int width;
     int height;
-    char cells[MAX_GRID_HEIGHT][MAX_GRID_WIDTH];
+    char cells[GRID_HEIGHT][GRID_WIDTH];
 };
 
 bool pointsEqual(Point a, Point b);
@@ -23,5 +20,3 @@ char getGridCell(const Grid& grid, int x, int y);
 void hideCursor();
 void clearScreen();
 void renderGrid(const Grid& grid, int score);
-
-#endif

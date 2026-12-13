@@ -10,16 +10,16 @@ bool pointsEqual(Point a, Point b) {
 }
 
 void initGrid(Grid& grid, int width, int height) {
-    if (width < MIN_GRID_WIDTH) {
-        width = MIN_GRID_WIDTH;
-    } else if (width > MAX_GRID_WIDTH) {
-        width = MAX_GRID_WIDTH;
+    if (width < GRID_WIDTH) {
+        width = GRID_WIDTH;
+    } else if (width > GRID_WIDTH) {
+        width = GRID_WIDTH;
     }
 
-    if (height < MIN_GRID_HEIGHT) {
-        height = MIN_GRID_HEIGHT;
-    } else if (height > MAX_GRID_HEIGHT) {
-        height = MAX_GRID_HEIGHT;
+    if (height < GRID_HEIGHT) {
+        height = GRID_HEIGHT;
+    } else if (height > GRID_HEIGHT) {
+        height = GRID_HEIGHT;
     }
 
     grid.width = width;
@@ -72,20 +72,20 @@ void renderGrid(const Grid& grid, int score) {
     SetConsoleCursorPosition(hOut, topLeft);
 
     for (int x = 0; x < grid.width + 2; ++x) {
-        cout << '#';
+        cout << 'X';
     }
     cout << '\n';
 
     for (int y = 0; y < grid.height; ++y) {
-        cout << '#';
+        cout << 'X';
         for (int x = 0; x < grid.width; ++x) {
             cout << grid.cells[y][x];
         }
-        cout << "#\n";
+        cout << "X\n";
     }
 
     for (int x = 0; x < grid.width + 2; ++x) {
-        cout << '#';
+        cout << 'X';
     }
     cout << '\n';
 

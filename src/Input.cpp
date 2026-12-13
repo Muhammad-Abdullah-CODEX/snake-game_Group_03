@@ -28,8 +28,8 @@ int pollInput() {
         case 'd':
         case 'D':
             return ACTION_RIGHT;
-        case '\r': // Enter
-        case ' ':  // Space
+        case '\r':
+        case ' ':
             return ACTION_CONFIRM;
         case 'q':
         case 'Q':
